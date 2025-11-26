@@ -1,7 +1,7 @@
 # Projet Fil Rouge – Module 183  
 ## Implémenter la sécurité d'une application  
 **Durée :** Sur toute la durée du module  
-**Modalités :** Travail individuel
+**Modalités :** Travail individuel  
 **Sujet :** Développement d’une application client/serveur sécurisée  
 **Ressources :** Cours, exemples vus en classe, documentation officielle
 
