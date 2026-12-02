@@ -33,7 +33,11 @@ L’application est composée des éléments suivants :
 - Un **serveur** en **Node.js** avec découpe ROUTES / (MIDDLEWARE) / CONTROLEURS / MODELES
 - Une **base de données MySQL**.
 
-Chaque partie devra respecter les bonnes pratiques de sécurité vues durant le module et naturellement ce que vous avez vu durant les précédents modules de développements (293, 294, 295, etc.).****
+Vous implémentez des classes dans le code Javascript côté client.
+
+**L'application devra être dockerisée dans des containers et pouvoir être exécutée dans Docker avec des données persistantes commitées dans GitHub.**
+
+Chaque partie devra respecter les bonnes pratiques de sécurité vues durant le module et naturellement ce que vous avez vu durant les précédents modules de développements (293, 294, 295, etc.).
 
 ---
 
@@ -41,7 +45,7 @@ Chaque partie devra respecter les bonnes pratiques de sécurité vues durant le 
 
 Vous allez concevoir et développer une petite application client–serveur, dans la continuité des modules 294 et 295. L’objectif est simple : créer une solution fonctionnelle qui manipule une entité unique (par exemple : gestion de produits, gestion de personnes, gestion de rendez-vous, gestion d’articles, etc.). Le thème est totalement libre, mais doit rester volontairement minimaliste pour concentrer l’effort sur les mécanismes de sécurité vus durant le cours.
 
-Votre application devra intégrer une gestion des utilisateurs et des rôles (ex. utilisateur standard, administrateur). Vous devrez donc implémenter une authentification, une autorisation, ainsi que les contrôles d’accès nécessaires. D’un point de vue structure, le projet doit rester léger : deux tables suffisent généralement (entité + utilisateurs). Vous pouvez ajouter une ou deux tables de référence si vous en avez besoin, mais évitez de complexifier inutilement.
+Votre application devra intégrer une gestion des utilisateurs et des rôles (ex. invité, utilisateu standard, administrateur). Vous devrez donc implémenter une authentification, une autorisation, ainsi que les contrôles d’accès nécessaires. D’un point de vue structure, le projet doit rester léger : deux tables suffisent généralement (entité + utilisateurs, éventuellement rôles). Vous pouvez ajouter une ou deux tables de référence si vous en avez besoin, mais évitez de complexifier inutilement.
 
 L’objectif premier n’est pas de produire une interface graphique avancée, mais de mettre en œuvre des fonctionnalités robustes, correctement structurées et sécurisées : gestion des sessions, validation des entrées, protections contre les attaques classiques (XSS, injections, IDOR, mauvaise gestion des permissions…), et respect des bonnes pratiques présentées dans le module.
 
@@ -62,12 +66,12 @@ Votre application doit implémenter trois rôles :
 
 #### Utilisateur authentifié – rôle _standard_
 
-- Peut effectuer un **CRUD complet** sur les ressources principales.
-- Peut modifier ses propres informations personnelles.
+- Peut effectuer un **CRUD complet** sur ses ressources.
+- Peut modifier ses propres informations personnelles (mot de passe, nom, prénom).
 
 #### Administrateur – rôle _admin_
 
-- Dispose de toutes les permissions.
+- Dispose de toutes les permissions. 
 - Peut effectuer un **CRUD sur les utilisateurs**.
 
 ---
@@ -77,9 +81,10 @@ Votre application doit implémenter trois rôles :
 Votre projet devra inclure et **justifier** les mécanismes suivants :
 
 - **Login / Logout** sécurisés
-- Utilisation de **sessions**
+- Utilisation de **sessions** côté serveur
 - **Hashage des mots de passe** (bcrypt recommandé)
-- **Validation stricte** des entrées utilisateurs
+- **Chiffrement** des données sensibles (données personnelles des utilisateurs → nom, prénom)
+- **Validation stricte** des entrées utilisateurs (côté client et serveur)
 - Protection contre :
   - Injection SQL
   - XSS
@@ -122,6 +127,15 @@ Avec les champs suivants :
 - rôle
 
 Toutes les contraintes de sécurité doivent être mises en place (unique, not null, etc.)
+
+### 3. Une table `t_audit`
+
+Avec les champs suivants :
+
+- id
+- date et heure
+- utilisateur
+- message
 
 ---
 
